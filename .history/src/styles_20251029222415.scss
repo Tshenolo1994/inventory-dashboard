@@ -1,0 +1,43 @@
+:root {
+    /* Brand palette tokens */
+    --brand-cream:   #F6F0E6;
+    --brand-butter:  #F1E6D3;
+    --brand-gold:    #C9A464;
+    --brand-gold-d:  #A38249;
+    --brand-taupe:   #6B5E4B;
+    --brand-stone:   #8C8376;
+    --brand-line:    #E5DED3;
+    --brand-coal:    #201C17;
+    --brand-slate:   #2B261F;
+  
+
+    --bg:            var(--brand-cream);
+    --paper:         #ffffff;
+    --text:          #1F1B16;
+    --text-muted:    var(--brand-stone);
+    --primary:       var(--brand-gold);
+    --primary-d:     var(--brand-gold-d);
+    --divider:       var(--brand-line);
+  }
+
+  html.dark {
+    --bg:         var(--brand-coal);
+    --paper:      var(--brand-slate);
+    --text:       #F7F4EF;
+    --text-muted: #CDC6BC;
+    --divider:    #3A332B;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem .625rem;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--divider);
+    &--private { background: #F6EFD9; color: #5A4A2A; }
+    &--public  { background: #FFF1E0; color: #66421C; }
+  }
+  

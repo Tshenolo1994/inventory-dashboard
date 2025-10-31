@@ -1,0 +1,13 @@
+import React from "react";
+import { Box } from "@mui/material";
+import StatsOverview from "../components/StatsOverview";
+import 
+export default function DevicesPage() {
+  return (
+    <Box sx={{ width: "100%", py: 3, px: { xs: 2, sm: 3 } }}>
+      <StatsOverview />
+      {/* ↓ Table card will go here next */}
+      {/* <DeviceTable /> */}
+    </Box>
+  );
+}

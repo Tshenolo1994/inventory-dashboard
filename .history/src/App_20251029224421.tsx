@@ -1,0 +1,56 @@
+import { useMemo, useState } from "react";
+import { ThemeProvider, CssBaseline, Box } from "@mui/material";
+import Navbar, { APPBAR_HEIGHT } from "./components/Navbar";
+import Sidebar, { FULL_WIDTH, MINI_WIDTH, type NavKey } from "./components/Sidebar";
+import DevicesPage from "./pages/DevicesPage";
+import { getTheme } from "./theme";
+import "./index.css";
+import "./App.css";
+import "./styles.scss";
+
+export default function App() {
+  // Lock to light to match the reference look
+  const [mode] = useState<"light">("light");
+  const theme = useMemo(() => getTheme(mode), [mode]);
+
+  // Desktop sidebar state
+  const [collapsed, setCollapsed] = useState(true);         // mini by default
+  const [active, setActive] = useState<NavKey>("devices");  // highlighted item
+
+  return (
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+
+      <Navbar mode={mode} onToggleMode={() => { /* disabled for now */ }} />
+
+      <Box sx={{ display: "flex", width: "100%" }}>
+        <Sidebar
+          collapsed={collapsed}
+          onToggleCollapse={() => setCollapsed((c) => !c)}
+          appBarHeight={APPBAR_HEIGHT}
+          active={active}
+          onSelect={setActive}
+        />
+
+        <Box
+          component="main"
+          sx={{
+            flexGrow: 1,
+            minHeight: `calc(100vh - ${APPBAR_HEIGHT}px)`,
+            bgcolor: "background.default",
+            px: { xs: 2, md: 3 },
+            py: 3,
+            // shift content only on desktop (mobile nav is horizontal)
+            ml: { md: collapsed ? `${MINI_WIDTH}px` : `${FULL_WIDTH}px` },
+            transition: (t) =>
+              t.transitions.create(["margin-left", "padding"], {
+                duration: t.transitions.duration.standard,
+              }),
+          }}
+        >
+          <DevicesPage />
+        </Box>
+      </Box>
+    </ThemeProvider>
+  );
+}
