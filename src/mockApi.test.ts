@@ -2,7 +2,6 @@ import {
   getDevices, 
   getDevice, 
   addDevice, 
-  updateDevice, 
   deleteDevice 
 } from './mockApi';
 
